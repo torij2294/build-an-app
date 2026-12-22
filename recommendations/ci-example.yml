@@ -1,0 +1,31 @@
+# Optional. Copy to .github/workflows/postmark.yml in the root of this repository.
+# For a standalone app, adjust working-directory and cache-dependency-path.
+name: Check Postmark
+on:
+  pull_request:
+    paths:
+      - "postmark/**"
+      - ".github/workflows/postmark.yml"
+permissions:
+  contents: read
+jobs:
+  client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: postmark
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.2"
+          cache: npm
+          cache-dependency-path: postmark/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm audit --audit-level=high
+      - run: npx expo export --platform ios --platform android --max-workers 2
