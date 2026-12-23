@@ -39,4 +39,4 @@ Start with [AGENTS.md](AGENTS.md). Use [grill-me](https://skills.sh/mattpocock/s
 - **Ask how the app should feel.** Show options for the nav bar, bottom sheets, haptics and animations. Recommend a default and adjust it after the user tries it.
 - **Put it in their hands.** Help them open it in Expo Go or a development build. Run the [mobile checklist](CHECKLIST.md) and show what passed, what broke and what still needs testing.
 
-[All recommendations](recommendations/README.md) · [Example app from the video](postmark/README.md) · [Contribute a tip](CONTRIBUTING.md) · [Build with Tori](https://www.buildwithtori.com/)
+[All recommendations](recommendations/README.md) · [Example app from the video](postmark/README.md) · [Contribute a tip](CONTRIBUTING.md)
