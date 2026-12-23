@@ -1,108 +1,68 @@
-# Prompts for your coding agent
+# How to plan an app together
 
-These are adapted from the [walkthrough](README.md). Copy one block at a time. If you have a different idea, swap the first paragraph for what you want to do when you open your app.
+**For the AI agent.** Use [Matt Pocock’s grill-me skill](https://skills.sh/mattpocock/skills/grill-me) to work through the plan with the user. [Install it alongside Expo Skills](recommendations/setup.md#2-give-the-agent-the-instructions) if supported. You can also run this conversation directly. Ask one, listen to the answer and let it change what you ask next. Skip anything the user already told you. If they’re unsure, give them a concrete recommendation they can react to. Never send them this whole list as homework.
 
-**Before you start**, attach [CHECKLIST.md](CHECKLIST.md) to the conversation or paste its contents. Keep it with the project so the agent can repeat the checks after changes.
+## 1. Find the first useful thing
 
-## 1. Describe the app
+Start with “What do you want to be able to do when you open your app?”
 
-```text
-I want to build Postmark, a travel journal. When I open it, I want to
-spin a globe, see photos of places I’ve visited, and tap a photo to
-read what I did in that city. I want to be able to write a short entry
-and add photos from my phone.
+Here's how the next few turns could go.
 
-Use Expo. I want to try the first version on my phone with Expo Go.
-Use Supabase for real sign-up, private trips and photo storage.
-Use Kyoto and Lisbon only as test trips in a disposable account.
-New users should see their own empty journal.
+> **User**  I want to track my workouts.
+>
+> **Agent**  Imagine you’ve just walked into the gym. What do you want to see first?
+>
+> **User**  What I lifted last time. I always forget.
+>
+> **Agent**  Let’s put the last weight right next to the box where you log today’s set. Do you want to find that history if you switch phones?
+>
+> **User**  Yes, but I don’t want to sign up before I’ve even tried it.
+>
+> **Agent**  Then let’s try the first set without an account and offer sign-in when you want to sync. We’ll need to check that signing in keeps the set you already logged. Which phone will you try it on first?
 
-Before writing code, check whether you have Expo Skills. If you need
-me to install or sign in to anything, walk me through it.
+The last answer changes the plan. A guest needs a real local save and a way to move that record into an account without losing or duplicating it. Record that decision. Don’t assume the next person wants guest access.
 
-Use grill-me if it’s available. Otherwise, ask me one question at a
-time. Start with what happens when I tap a stamp. Recommend an answer
-and tell me what I’d be giving up. Summarize the decisions and wait
-for me to confirm the plan.
-```
+## 2. Get access sorted out early
 
-[Expo Skills setup](https://docs.expo.dev/skills/) · [grill-me setup](https://www.skills.sh/mattpocock/skills/grill-me)
+Find out what device they’re using to build, which phones they want to support and whether they already have a project. Inspect the workspace yourself when you can.
 
-## 2. Review the design
+Use [the setup guide](recommendations/setup.md) to identify accounts, tools, permissions, storage space and any sign-ins or approvals that could hold up the first test. Separate what they need now from what can wait. Install the relevant [skills](skills/README.md). Tell them why you’re asking for each service.
 
-Attach a few references and explain the specific detail you want to borrow.
+> “You want this to follow you to a new phone. I recommend Supabase for sign-in and saved sets. Do you already have a backend you want to keep?”
 
-```text
-I like the perforated edges in these references. Make each photo on
-the globe feel like a postage stamp. Use that same photo in the Stamp
-Book so I can recognize the trip in either view.
+If they need to act, give one link and one clear next step. Let them sign in privately. Check the result and resume the conversation without asking them to repeat their idea.
 
-Show me the globe, the Stamp Book, the Kyoto journal, and the screen
-where I add a memory. Walk me through tapping the Kyoto stamp and
-getting back to the globe. Let me review each screen before you build.
-```
+## 3. Show the plan and let the user change it
 
-## 3. Check the services and build one complete trip
+Sketch the main screens side by side at phone size. Use the person’s words for buttons and labels. Explain where they land after each tap. Show what they’ll see with no saved data, while waiting and when a save fails.
 
-Run the [service checks](CHECKLIST.md#before-you-build) first. Use the [Supabase setup guide](https://supabase.com/docs/guides/getting-started/quickstarts/expo-react-native) for the backend.
+Pick one open design decision at a time. Offer a default with a reason. If the user says “you decide,” use that default and show it in the first preview.
 
-```text
-Before saying you’re building, ask which platforms I’m targeting and
-test the actual connections for every required service. Walk me through
-setup for anything missing. If there’s AI, ask me to enter the provider
-key in the server’s secret manager. Never request the value in chat.
-Show me the service check results and wait until blockers are resolved.
-```
+| Decision | A question to ask in context | Where to look |
+| --- | --- | --- |
+| Navigation | “You’ll switch between Today and History a lot. I’d keep those in the bottom bar. Should Add open a quick form from either tab?” | [Nav bars and Back](recommendations/design.md#the-nav-bar-test) |
+| Icons and type | “Do you have a screenshot of an app you like? Which part do you want to borrow?” | [Icon packs, sizing and labels](recommendations/design.md#icons-text-and-touch) |
+| Sheets | “You’re only entering weight and reps. Would you like a short sheet so you can still see the previous set?” | [Bottom sheets](recommendations/sheets.md) |
+| Keyboard | “Should Done save the set or move to the next field?” | [Keyboard movement](recommendations/sheets.md#one-owner-for-keyboard-movement) |
+| Haptics | “I’d give you one light tap after the set saves. Would you prefer just a visual checkmark?” | [Button states and haptics](recommendations/design.md#press-every-button) |
+| Loading and animation | “Would it help to see the new set slide into the list, or would you rather it appear immediately?” | [Loading and motion](recommendations/design.md#watch-it-load) |
 
-Once everything connects, send this.
+Show the revised plan after feedback. Keep the first version, later ideas and open decisions separate. Ask “Does that match how you’d use it?” before building the agreed feature. Save the decisions in the user’s project.
 
-```text
-Build the approved screens with working sign-up and account deletion.
-Connect each action to the real backend. Let me add a trip with photos
-and a note. I should be able to spin the globe, stop it with my finger,
-open Kyoto, swipe through photos, edit the note, and find it again in
-the Stamp Book after signing in on another phone. Let me delete the
-trip and verify the data and files are gone.
+## 4. Prove the feature works
 
-Keep the first version compatible with Expo Go on my phone. Before
-adding a feature that requires a custom native build, explain the
-tradeoff and ask me. Report anything you couldn’t finish or verify.
-```
+Verify [required services](recommendations/setup.md#4-prove-the-connections) before implementing the feature. Use disposable data to [test the backend](recommendations/data.md). Show what passed and which checks depend on the app.
 
-## 4. Test the build
+For the workout example, save one set, close the app and open it again. Sign in, check that the set appears once and find it on the other phone. Edit it there. Delete it and check both devices. Try a failed save and retry. Confirm another account can’t read it.
 
-You can run these checks by hand. If you want your agent to run them, start with the [Expo Simulators guide](https://docs.expo.dev/eas/simulators/get-started/) and [agent-device](https://docs.expo.dev/eas/simulators/how-to/drive-the-device/).
+Test the agreed behavior for this person’s app. If something failed, show where it failed, fix it and repeat the same steps.
 
-```text
-Use disposable accounts and trips. Check my Expo Simulators
-access and available capacity. Tell me what will use my plan and wait
-for my approval. Keep the sessions private.
+## 5. Put it on their phone and ask what felt off
 
-If you can run multiple agents, give each one a device and a task.
-If we have fewer devices, run the checks one at a time.
+Use [Expo Go, a development build or AppDrop](recommendations/preview.md) for the preview that fits. Give the user a single task to try. Let them attempt it before explaining every tap.
 
-1. On iPhone, flick the globe, stop it, and tap Kyoto. Does it stutter
-   or open the wrong trip?
-2. On Android, switch between the trip list and the globe. Does the
-   selected trip stay in sync?
-3. On a wider phone, swipe through Kyoto. Does each caption match
-   its photo?
-4. On a tablet, open the Stamp Book, rotate the screen, and check
-   for clipped photos or buttons.
+> “Try logging your next set. Where did you expect to tap?”
 
-Run the whole attached checklist, including the keyboard, loading,
-button feedback, account isolation, and data deletion tests.
-Show me what you actually tried, what failed, and a redacted screenshot or
-recording for each device. Mark any skipped checks. Stop every cloud
-session you started when you finish, including if a test fails.
-```
+Capture what happened and what they expected. Adjust the plan, make the smallest useful change and let them try it again. Use [Expo Simulators](recommendations/testing.md) for repeatable device checks and [Expo Observe](recommendations/observe.md) for startup, errors and successful actions. Keep hardware checks like haptic strength on the [physical phone checklist](CHECKLIST.md).
 
-## 5. Get a QR code
-
-```text
-Check that this project works with the Expo Go version on my phone.
-Start the Expo development server for Expo Go and show me the QR code.
-Keep the server running. Walk me through opening it on my phone.
-```
-
-When you spot something, describe the gesture and what you expected. Try “When I flick the globe, the first tap should stop it. Only the next tap should open a trip.”
+[Back to how to start](README.md) · [Agent instructions](AGENTS.md)

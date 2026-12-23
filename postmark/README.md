@@ -1,5 +1,9 @@
 # Run Postmark
 
+![Postmark, a travel journal with a Kyoto photo stamp on a globe](../assets/cover.jpg)
+
+[Follow the prompts from the walkthrough](PROMPTS.md) · [Start with your own app idea](../README.md)
+
 Postmark is the Expo SDK 58 travel journal from the walkthrough. Sign up, tap **+**, find a city and write a dispatch. Add up to eight photos and an optional voice note. Put the photo you want on the stamp first. You can also save text on its own. Open **Issues**, pull down to refresh, or tap a stamp on the globe. **Passport** collects your stamps. Your journal starts empty.
 
 **You'll need your own Supabase backend.** The code includes a database migration, private Storage, email/password auth and a server function for deleting your own account. No demo credentials, AI key or shared database come with the download.
@@ -92,4 +96,4 @@ This is a mobile example for iOS and Android. It needs connectivity for sign-in,
 
 Replace the example identifiers, scheme and template icons. Link your own EAS project, configure the public client values for each build environment and [verify Observe](../recommendations/observe.md) in a native build. Map imagery loads from [Esri World Imagery](https://www.arcgis.com/home/item.html?id=10df2279f9684e4a9f6a7f08febac2a9). Review attribution, service access and usage terms for your distribution.
 
-[Back to the video guide](../README.md) · [Full mobile checklist](../CHECKLIST.md)
+[How to build your own app](../README.md) · [Full mobile checklist](../CHECKLIST.md)

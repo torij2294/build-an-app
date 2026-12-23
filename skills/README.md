@@ -1,6 +1,6 @@
 # Skills I give my agent
 
-Start small. I want the agent to know how to ask about my app, how to run it and how to prove a feature works. I add more skills when we reach that part of the project.
+Start with [Matt Pocock’s grill-me](https://skills.sh/mattpocock/skills/grill-me) for planning and [Expo Skills](https://docs.expo.dev/skills/) for the app itself. The [setup guide](../recommendations/setup.md#2-give-the-agent-the-instructions) shows your agent how to install them. Use the [conversation guide](../PROMPTS.md) to work through your idea together.
 
 ## Use the skills in this repo
 
@@ -20,7 +20,7 @@ npx skills add torij2294/build-an-app --skill build-an-app --skill mobile-review
 | [mobile-review](mobile-review/SKILL.md) | Check tabs, sheets, keyboard, motion and haptics |
 | [verify-data](verify-data/SKILL.md) | Follow real submissions, ownership and deletion |
 
-## Download the official skills too
+## Add Expo, Supabase and Matt Pocock’s skills
 
 ```sh
 npx skills add expo/skills

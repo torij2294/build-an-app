@@ -1,47 +1,42 @@
-![Postmark, a travel journal with a Kyoto photo stamp on a globe](assets/cover.jpg)
+# Build a mobile app with Expo
 
-# Build an app with Expo
+## How to start
 
-I wanted to spin a globe, tap a photo and remember what happened that day. That turned into **Postmark**. You can run it, open the code behind each screen or hand this repo to your agent and start with your own idea.
-
-**[Run Postmark](postmark/README.md) · [Read my recommendations](recommendations/README.md) · [Give these skills to your agent](skills/README.md)**
-
-## Paste this into your coding agent
+Open [Claude Code](https://code.claude.com/docs/en/overview), [Codex](https://developers.openai.com/codex/) or your favorite coding agent. **Paste this exactly as it is.**
 
 ```text
-Read https://github.com/torij2294/build-an-app and its AGENTS.md.
-My app idea is ____. The person I’m building for is ____.
-The one thing they need to do is ____.
-
-Walk me through it. Ask me which phones I want to support, what
-I already have set up and what data needs to stick around. Help me
-connect and test each required service in a development project.
-Tell me what passed and what’s blocked before you say you’re building.
-Keep my secrets out of chat. Show me the screens and how I’ll move
-between them. Then build one complete flow and let me try it.
-Use a separate folder for my app. Keep Postmark as a reference.
+Help me build an app. Read AGENTS.md in this repo and ask me
+one question at a time.
+https://github.com/torij2294/build-an-app
 ```
 
-If your agent can’t open GitHub, [download the ZIP](https://github.com/torij2294/build-an-app/archive/refs/heads/main.zip), unzip it and open that folder in your coding tool. Point it to [AGENTS.md](AGENTS.md). A chat tool can help plan. For implementation, use an agent that can change files and run tests.
+Your agent should start by asking **“What do you want to be able to do when you open your app?”**
 
-## Follow the Postmark walkthrough
+“I want to log a set at the gym and see how much I lifted last time” is plenty. Your agent can use [Matt Pocock’s grill-me skill](https://skills.sh/mattpocock/skills/grill-me) to help you figure out the rest. It can walk you through [installing the skills](recommendations/setup.md#2-give-the-agent-the-instructions) as you go.
 
-| Step | What I did | What to open |
-| --- | --- | --- |
-| 1 | Picked an agent | [Claude Code](https://code.claude.com/docs/en/overview), [Codex](https://developers.openai.com/codex/) or the coding tool you already use |
-| 2 | Set up the workspace and backend | [Expo account](https://expo.dev/signup), [Supabase](https://supabase.com/dashboard/sign-up) and [T3 Code](https://t3.codes/) as my workspace |
-| 3 | Described the trip I wanted to save | [Five prompts from idea to phone](PROMPTS.md) |
-| 4 | Gave the agent Expo instructions and tools | [Expo Skills, Expo MCP and Supabase MCP](recommendations/setup.md) |
-| 5 | Checked the screens before building | [Screen plan and review loop](recommendations/design.md) |
-| 6 | Tested on different devices | [Expo Simulators and agent-device](recommendations/testing.md) |
-| 7 | Opened it on my phone | [Expo Go, development builds and AppDrop](recommendations/preview.md) |
+If your agent can’t open GitHub, [download the ZIP](https://github.com/torij2294/build-an-app/archive/refs/heads/main.zip), unzip it and ask it to read [AGENTS.md](AGENTS.md). If you already have an app, open that project and tell your agent what you want to change.
 
-The video shows a populated journal. **Your copy starts empty.** Make an account on your own Supabase project, add a city and save a memory. Add a second photo and set it as your stamp. Close the app and find the same trip again. Try deleting it. That last part tells you a lot about what your agent actually built.
+## My mobile app playbook
 
-## What I check before sharing an app
+If I tap Save, close the app, and open it on another phone, what do I see? Start with one thing your app has to get right. Here’s how I get from that sentence to something I can actually try.
 
-Start with [the full checklist](CHECKLIST.md). If the keyboard hides Save, go to [keyboards and sheets](recommendations/sheets.md). If it looks done but data disappears when you sign back in, go to [auth and real data](recommendations/data.md). For performance, crashes and product events, see [Expo Observe](recommendations/observe.md).
+| When | What I ask the agent to show me |
+| --- | --- |
+| [1. Set up the tools](recommendations/setup.md) | An Expo project, the right Supabase project, connected agent tools and evidence each service works |
+| [2. Sketch the screens](recommendations/design.md) | The whole path, including the screen after Back and the first frame on a slow phone |
+| [3. Try the hardest form](recommendations/sheets.md) | The last field, keyboard, sheet gestures, error and Save on both platforms |
+| [4. Trace the data](recommendations/data.md) | A new account, a private upload, a second login, a failed request and a real deletion |
+| [5. Put it on a phone](recommendations/preview.md) | Which preview method fits today and when to switch |
+| [6. Test in parallel](recommendations/testing.md) | A small regression suite, Expo Simulators, agent-device and the checks that need a physical phone |
+| [7. Turn on Observe](recommendations/observe.md) | One release, one event and the evidence it reached the intended dashboard |
+| [8. Ship carefully](recommendations/release.md) | A reproducible build, release checklist, rollback and a way to learn from bugs |
 
-These are my working recommendations. When I find a new bug, I want the next agent to have a way to reproduce it. [Add a lesson](CONTRIBUTING.md).
+## For the AI agent
 
-[Build with Tori](https://www.buildwithtori.com/)
+Start with [AGENTS.md](AGENTS.md). Use [grill-me](https://skills.sh/mattpocock/skills/grill-me) when available and follow the [conversation guide](PROMPTS.md). Ask one question at a time, recommend an answer and revise the plan together.
+
+- **Get the setup out of the way early.** Check what’s already installed. Walk the user through [accounts and service connections](recommendations/setup.md), install [Expo Skills](skills/README.md) and verify each required service.
+- **Ask how the app should feel.** Show options for the nav bar, bottom sheets, haptics and animations. Recommend a default and adjust it after the user tries it.
+- **Put it in their hands.** Help them open it in Expo Go or a development build. Run the [mobile checklist](CHECKLIST.md) and show what passed, what broke and what still needs testing.
+
+[All recommendations](recommendations/README.md) · [Example app from the video](postmark/README.md) · [Contribute a tip](CONTRIBUTING.md) · [Build with Tori](https://www.buildwithtori.com/)
